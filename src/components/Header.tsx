@@ -37,7 +37,7 @@ const Header = () => {
   {isAuthenticated && (
     <>
       <Link href="/tasks" className="hover:text-amber-400 transition">
-        Task Board
+        Plans
       </Link>
 
       <Link href="/settings" className="hover:text-amber-400 transition">
