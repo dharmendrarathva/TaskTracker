@@ -33,7 +33,6 @@ const PlanSchema = new Schema<IPlan>(
   { timestamps: true }
 );
 
-PlanSchema.index({ userId: 1 });
 PlanSchema.index({ startDate: 1 });
 PlanSchema.index({ endDate: 1 });
 

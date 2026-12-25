@@ -140,3 +140,27 @@
     }
   }
 }
+
+
+
+@keyframes window-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(-100vw);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  80% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(100vw);
+  }
+}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import Balloons from "@/components/Balloons";
 import styles from "@/components/Check.module.css";
 
 type Item = { _id: string; title: string; completed: boolean };
@@ -37,6 +38,7 @@ function Check({ item, onChange }: { item: Item; onChange: () => void }) {
     </span>
   );
 }
+
 export default function ChecklistPage() {
   const { id } = useParams<{ id: string }>();
   const [list, setList] = useState<Checklist | null>(null);
@@ -46,6 +48,7 @@ export default function ChecklistPage() {
   const [subNames, setSubNames] = useState("");
   const [subInput, setSubInput] = useState("");
   const [topicToDelete, setTopicToDelete] = useState<Topic | null>(null);
+  const [celebrate, setCelebrate] = useState(false);
   const modal = useRef<HTMLDialogElement>(null);
   const latest = useRef<Checklist | null>(null);
   const queue = useRef<Promise<void>>(Promise.resolve());
@@ -61,10 +64,24 @@ export default function ChecklistPage() {
       .catch(() => setError("Could not load. Refresh the page."));
   }, [id]);
 
+  // hide balloons after 6 seconds
+  useEffect(() => {
+    if (!celebrate) return;
+    const timer = setTimeout(() => setCelebrate(false), 6000);
+    return () => clearTimeout(timer);
+  }, [celebrate]);
+
   // Updates the screen at once, then saves changes in order
   function change(edit: (draft: Checklist) => void) {
     const next = structuredClone(latest.current!);
     edit(next);
+
+    // true only when a topic goes from not done to done
+    const topicDone = next.topics.some(
+      (t) => t.completed && latest.current!.topics.some((old) => old._id === t._id && !old.completed)
+    );
+    if (topicDone) setCelebrate(true);
+
     latest.current = next;
     setList(next);
 
@@ -116,6 +133,8 @@ export default function ChecklistPage() {
 
   return (
     <div className="min-h-screen bg-black px-4 py-8 text-neutral-100">
+      {celebrate && <Balloons />}
+
       <div className="mx-auto max-w-6xl">
         <Link href="/checklist" className="text-sm text-neutral-400 hover:text-white">
           Back to Task
@@ -156,7 +175,7 @@ export default function ChecklistPage() {
             return (
               <div key={topic._id}>
                 <div className="flex items-center gap-3 px-4 hover:bg-neutral-900">
-                                   <Check
+                  <Check
                     item={topic}
                     onChange={() =>
                       change((d) => {
@@ -188,7 +207,7 @@ export default function ChecklistPage() {
                   <div className="border-t border-neutral-800 bg-black py-3 pl-11 pr-4">
                     {topic.subtopics.map((sub, j) => (
                       <div key={sub._id} className="flex items-center font-semibold gap-3 py-2 text-lg">
-                                             <Check
+                        <Check
                           item={sub}
                           onChange={() =>
                             change((d) => {
@@ -205,9 +224,8 @@ export default function ChecklistPage() {
                           aria-label={`Delete ${sub.title}`}
                           className="px-2 text-neutral-600 hover:text-red-400"
                         >
-✕
-
-            </button>
+                          ✕
+                        </button>
                       </div>
                     ))}
 

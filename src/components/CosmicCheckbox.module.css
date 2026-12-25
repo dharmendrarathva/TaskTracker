@@ -1,0 +1,287 @@
+/*
+  Uiverse.io by Esca-Byte
+  Pure Green Theme
+*/
+
+.cosmic {
+  --size: 28px;
+--clr-idle: #FFFFFF;
+  --clr-active: #00FF00;
+  --clr-glow: #00FF00;
+  --clr-spark: #00FF00;
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hidden input */
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+}
+
+.box {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid var(--clr-idle);
+  border-radius: 8px;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cosmic:hover .box {
+  border-color: var(--clr-glow);
+  box-shadow: 0 0 8px rgba(0, 255, 0, 0.4);
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #00FF00, #00FF00);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 1;
+}
+
+.checkmark {
+  position: relative;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  color: #000000;
+  opacity: 0;
+  transform: scale(0) rotate(-20deg);
+  transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.checkmark path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--clr-spark);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--clr-glow);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 10px;
+  border-radius: 2px;
+  background: linear-gradient(to top, var(--clr-spark), transparent);
+  opacity: 0;
+  transform-origin: center center;
+  transform: rotate(var(--rot)) translateY(-2px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.box::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 10px;
+  background: radial-gradient(circle, rgba(0, 255, 0, 0.2), transparent 70%);
+  opacity: 0;
+  animation: breathe 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  opacity: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.4s 0.2s;
+}
+
+/* Checked */
+.input:checked ~ .container .box {
+  border-color: var(--clr-active);
+  animation: pulse 0.5s ease;
+}
+
+.input:not(:checked) ~ .container .box {
+  background: transparent;
+  box-shadow: none;
+}
+
+.input:checked ~ .container .bg {
+  opacity: 1;
+  transform: scale(1);
+ 
+}
+
+.input:checked ~ .container .checkmark {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.input:checked ~ .container .checkmark path {
+  stroke-dashoffset: 0;
+}
+
+.input:checked ~ .container .box::before {
+  animation: none;
+  opacity: 0.6;
+  transform: scale(1.2);
+  background: radial-gradient(circle, rgba(0, 255, 0, 0.3), transparent 70%);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.input:checked ~ .container .box::after {
+  opacity: 1;
+}
+
+.input:focus-visible ~ .container .box {
+  outline: 2px solid var(--clr-glow);
+  outline-offset: 3px;
+}
+
+/* Animations */
+.input:checked ~ .container .particle {
+  animation: fly 0.65s ease-out forwards;
+}
+
+.input:checked ~ .container .ring {
+  animation: shockwave 0.7s ease-out forwards;
+}
+
+.input:checked ~ .container .spark {
+  animation: burst 0.5s ease-out forwards;
+}
+
+/* Locked days */
+.input:disabled ~ .container {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.input:disabled ~ .container .box {
+  border-color: var(--clr-idle);
+  box-shadow: none;
+}
+
+.input:disabled:checked ~ .container .box {
+  border-color: var(--clr-active);
+}
+
+.input:disabled ~ .container .box::before {
+  animation: none;
+}
+
+/* Keyframes */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.85); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) scale(1);
+    background: var(--clr-spark);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--dist) * -1)) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--dist) * -1.4)) scale(0);
+  }
+}
+
+@keyframes shockwave {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.5);
+    border-color: var(--clr-glow);
+  }
+  50% {
+    opacity: 0.4;
+    border-color: var(--clr-spark);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+    border-color: transparent;
+  }
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--rot)) translateY(-4px) scaleY(0.5);
+  }
+  50% {
+    opacity: 0.9;
+    transform: rotate(var(--rot)) translateY(-20px) scaleY(1.2);
+    background: linear-gradient(to top, var(--clr-active), transparent);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--rot)) translateY(-30px) scaleY(0.3);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
