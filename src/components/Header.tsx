@@ -36,8 +36,8 @@ const Header = () => {
         {/* ✅ Private Pages (Only if logged in) */}
   {isAuthenticated && (
     <>
-      <Link href="/myplans" className="hover:text-amber-400 transition">
-        Dashboard
+      <Link href="/tasks" className="hover:text-amber-400 transition">
+        Task Board
       </Link>
 
       <Link href="/settings" className="hover:text-amber-400 transition">

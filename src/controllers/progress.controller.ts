@@ -69,11 +69,11 @@ export async function toggleProgress(req: Request) {
         date: new Date(), // server authoritative date
       },
     },
-    {
-      upsert: true,
-      new: true,
-      setDefaultsOnInsert: true,
-    }
+   {
+  upsert: true,
+  returnDocument: "after",
+  setDefaultsOnInsert: true,
+}
   );
 
   return progress;
